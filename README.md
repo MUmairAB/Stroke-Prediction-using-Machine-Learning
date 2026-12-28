@@ -51,17 +51,19 @@ As shown in Figure 2.2, the stroke data is highly imbalanced. So it was balanced
 
 ## 3. Evaluation
 
-Only 249 of the 5,110 people in the dataset had a stroke. So, accuracy alone does not show if the model can find the stroke cases. The following table shows the results of the saved model (**trained_model.sav**) on the test set of the notebook, which has 1,022 people and 52 stroke cases.
+Only 249 of the 5,110 people in the dataset had a stroke. So, accuracy alone does not show if the model can find the stroke cases. The following table shows the results on the test set, which has 1,022 people and 52 stroke cases.
 
-| Metric | Saved model | Always predicting "no stroke" |
+| Metric | XGBoost model | Always predicting "no stroke" |
 | :--- | :---: | :---: |
-| Accuracy | 0.882 | 0.949 |
-| Precision (stroke) | 0.137 | - |
-| Recall (stroke) | 0.250 | 0 |
-| F1-score (stroke) | 0.177 | 0 |
-| PR-AUC | 0.112 | 0.051 |
+| Accuracy | 0.879 | 0.949 |
+| Precision (stroke) | 0.147 | - |
+| Recall (stroke) | 0.288 | 0 |
+| F1-score (stroke) | 0.195 | 0 |
+| PR-AUC | 0.115 | 0.051 |
 
-The model finds 13 of the 52 stroke cases and gives 82 false alarms. **It is a learning project and must not be used for medical decisions.**
+The model finds 15 of the 52 stroke cases and gives 87 false alarms. **It is a learning project and must not be used for medical decisions.**
+
+The saved model (**trained_model.sav**) comes from an earlier run and has similar results. It finds 13 of the 52 stroke cases with an accuracy of 0.882.
 
 ## How to use this model
 
