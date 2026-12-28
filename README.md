@@ -49,6 +49,22 @@ As shown in Figure 2.2, the stroke data is highly imbalanced. So it was balanced
 
 <img src="https://github.com/MUmairAB/Stroke-Prediction-using-Machine-Learning/blob/main/Images/Dataset%20distribution%20after%20balancing.png?raw=true" style="height: 525px; width:676px;"/>
 
+## 3. Evaluation
+
+Only 249 of the 5,110 people in the dataset had a stroke. So, accuracy alone does not show if the model can find the stroke cases. The following table shows the results on the test set, which has 1,022 people and 52 stroke cases.
+
+| Metric | XGBoost model | Always predicting "no stroke" |
+| :--- | :---: | :---: |
+| Accuracy | 0.879 | 0.949 |
+| Precision (stroke) | 0.147 | - |
+| Recall (stroke) | 0.288 | 0 |
+| F1-score (stroke) | 0.195 | 0 |
+| PR-AUC | 0.115 | 0.051 |
+
+The model finds 15 of the 52 stroke cases and gives 87 false alarms. **It is a learning project and must not be used for medical decisions.**
+
+The saved model (**trained_model.sav**) comes from an earlier run and has similar results. It finds 13 of the 52 stroke cases with an accuracy of 0.882.
+
 ## How to use this model
 
 The final trained model is saved using the **pickle** module. Moreover, a Python library was created using this model and was uploaded to Python's Open-Source repository of software, **PyPI** to better contribute to the community. The repository containing all the code about how to convert this model to a Python library is available in [this repo](https://github.com/MUmairAB/BrainStrokeClassifier).
